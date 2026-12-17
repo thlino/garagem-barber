@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-neon-blue: #00d4ff;
+  --color-neon-green: #00ff88;
+  --color-neon-purple: #bf5fff;
+  --color-neon-red: #ff3b3b;
+  --color-neon-yellow: #ffd600;
+  --color-neon-pink: #ff6ac1;
+  --color-neon-cyan: #00f3ff;
+  --color-neon-azure: #3d5afe;
+  
+  --color-bg-darker: #020617;
+  --color-bg-card: #0a0f1a;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-darker text-slate-100 antialiased font-sans transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.neon-border-blue { @apply border border-neon-blue/20 shadow-[0_0_15px_rgba(0,212,255,0.1)]; }
+.neon-glow-blue { @apply text-neon-blue shadow-neon-blue/40 drop-shadow-[0_0_8px_rgba(0,212,255,0.6)]; }
+.neon-text-blue { @apply text-neon-blue [text-shadow:0_0_10px_rgba(0,212,255,0.5)]; }
